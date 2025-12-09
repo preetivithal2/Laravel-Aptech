@@ -1,16 +1,23 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\UserContoller;
+use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/about/name', function ($name) {
+
+function user($email){
+        return view('contact-us' , ['email' => $email]);
+    }
+
+Route::get('/about/{name}', function ($name) {
     echo $name;
     return view('about' , ["name" => $name]);
 });
+
+
 
 route::view('/home' , 'home');
 
@@ -18,6 +25,6 @@ route::view('/home' , 'home');
 
 route::get('user' , [UserController::class, 'getuser']);
 
-route::get('contact/{email}' , [UserController::class, 'user']);
+route::get('contact' , [UserController::class, 'user']);
 
-
+?>
