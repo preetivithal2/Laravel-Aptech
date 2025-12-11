@@ -8,23 +8,34 @@ Route::get('/', function () {
 });
 
 
-function user($email){
-        return view('contact-us' , ['email' => $email]);
-    }
+// function user($email){
+//         return view('contact-us' , ['email' => $email]);
+//     }
 
-Route::get('/about/{name}', function ($name) {
-    echo $name;
-    return view('about' , ["name" => $name]);
-});
+// Route::get('/about/{name}', function ($name) {
+//     echo $name;
+//     return view('about' , ["name" => $name]);
+// });
 
 
 
-route::view('/home' , 'home');
+// route::view('/home' , 'home');
 
-// route::redirect('/home' , '/');
+//  route::redirect('/home' , '/');
 
-route::get('user' , [UserController::class, 'getuser']);
+// route::get('user' , [UserController::class, 'getuser']);
 
-route::get('contact' , [UserController::class, 'user']);
+// route::get('contact' , [UserController::class, 'user']);
+
+
+
+public function store(Request $request)
+{
+    $request->validate([
+        'name' => 'required|max:255',
+        'email' => 'required|email|unique:students,email',
+    ]);
+
+}
 
 ?>
